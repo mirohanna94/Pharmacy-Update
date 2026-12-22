@@ -32,11 +32,24 @@ A weekly five-item digest of new studies and guideline changes for a community p
 }
 ```
 
-2. Add `{"date": "...", "title": "..."}` to the TOP of the `issues` list in `issues/index.json`.
+2. Add `{"id": "...", "date": "...", "title": "..."}` to the TOP of the `issues` list in `issues/index.json`. `id` is the file name without `.json`. Normally that is the date. If a file for today's date already exists, use the date plus a letter (`2026-12-22b.json`, id `2026-12-22b`) and keep `date` as the plain date.
+
+## On-demand runs
+
+The app has a "Find new articles" button that starts an extra run mid-week (the run's message says ON-DEMAND RUN). For those:
+
+- Cover only items published since the most recent issue's date, and never repeat anything from earlier issues.
+- 3 to 5 items is fine. Do not pad with weak or old items to reach 5.
+- Title it "Update · topics" instead of "Issue N · topics", and do not advance the issue number.
+- If there is nothing new worth reporting, publish nothing and say so in the final summary.
+
+## Backend
+
+Saved blurbs and the "Find new articles" button use the Root Supabase project: tables `pharmacy_saved`, `pharmacy_owner`, `pharmacy_refresh_log`, and the edge function `pharmacy-refresh`, which holds the scheduled task's API token as the secret `PHARMACY_FIRE_TOKEN`. The first account to sign in becomes the owner; only the owner can start runs (3 per day, 20 minutes apart).
 
 ## Editorial rules
 
-- Exactly 5 items, about a 5-minute read in total. `what` and `why` each 2 to 4 sentences.
+- Sunday issues: exactly 5 items, about a 5-minute read in total. `what` and `why` each 2 to 4 sentences.
 - Priorities: community practice (cardio, diabetes, respiratory, pain, minor ailments), big landmark trials in major journals, and Canadian guidelines or Ontario scope changes. Aim for at least one Canadian item per issue.
 - Only items published in the past 7 days, unless a slow week needs one older item, which must be labelled as such. Never repeat an item from an earlier issue.
 - Every number must come from a source that was actually read. No invented figures. Note honestly when a result is weaker than its headline.

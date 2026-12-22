@@ -36,8 +36,8 @@ h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:2px 0 0;font-weig
 .refresh svg{width:22px;height:22px}
 .refresh.spin svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.intro{color:var(--muted);margin:10px 0 22px;font-size:16px}
-.status{font-size:13px;color:var(--muted);margin:-12px 0 18px;min-height:18px}
+.intro{color:var(--muted);margin:10px 0 18px;font-size:16px}
+.status{font-size:13px;color:var(--muted);margin:-8px 2px 14px;min-height:18px}
 .card{background:var(--card);border-radius:22px;padding:20px 20px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
 .meta{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .num{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
@@ -59,6 +59,29 @@ h3{font-size:22px;letter-spacing:-.01em;margin:34px 4px 10px}
 .archive small{color:var(--muted);font-size:14px;font-weight:400;flex:none}
 .empty{color:var(--muted);text-align:center;padding:60px 20px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+
+.bar{display:flex;gap:10px;margin:0 0 20px}
+.pill{flex:1;border:0;border-radius:14px;background:var(--card);color:var(--text);box-shadow:var(--shadow);
+  font:600 15px/1 inherit;font-family:inherit;padding:14px 12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.pill svg{width:18px;height:18px;color:var(--accent);flex:none}
+.pill.on{background:var(--accent);color:#fff}.pill.on svg{color:#fff}
+.pill:disabled{opacity:.6}
+.pill.busy svg{animation:spin 1.2s linear infinite}
+.meta{justify-content:flex-start}
+.save{margin-left:auto;border:0;background:none;color:var(--muted);padding:6px;margin-right:-6px;cursor:pointer;display:grid;place-items:center}
+.save svg{width:22px;height:22px}
+.save.on{color:var(--accent)}.save.on svg{fill:currentColor}
+.from{font-size:13px;color:var(--muted);margin:-6px 0 10px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{background:var(--card);width:100%;max-width:680px;border-radius:24px 24px 0 0;padding:24px 22px calc(env(safe-area-inset-bottom) + 24px)}
+.sheet h4{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+.sheet p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.sheet input{width:100%;font:inherit;font-size:17px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin-bottom:12px}
+.sheet .go{width:100%;border:0;border-radius:12px;background:var(--accent);color:#fff;font:600 17px/1 inherit;font-family:inherit;padding:15px;cursor:pointer}
+.sheet .cancel{width:100%;border:0;background:none;color:var(--muted);font:inherit;padding:14px 0 0;cursor:pointer}
+.sheet .msg{font-size:14px;color:var(--muted);min-height:20px;margin:10px 0 0;text-align:center}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:14px;cursor:pointer;padding:0}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -73,75 +96,230 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
     </button>
   </header>
   <p class="intro" id="intro"></p>
+  <div class="bar">
+    <button class="pill" id="saved-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span id="saved-label">Saved</span></button>
+    <button class="pill" id="find-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><span id="find-label">Find new articles</span></button>
+  </div>
   <div class="status" id="status"></div>
   <main id="items"></main>
   <h3 id="archive-title" hidden>Past issues</h3>
   <div class="archive" id="archive" hidden></div>
-  <footer>New issue every Sunday evening. For learning, not a substitute for the source or clinical judgement.</footer>
+  <footer>New issue every Sunday evening. For learning, not a substitute for the source or clinical judgement.
+    <div id="acct" hidden style="margin-top:10px"><span id="acct-email"></span> · <button class="linkbtn" id="signout">Sign out</button></div>
+  </footer>
 </div>
+<div class="sheet-bg" id="sheet" hidden>
+  <div class="sheet">
+    <h4>Sign in</h4>
+    <p id="sheet-p">Saved blurbs sync to your account. Use the same email as Root and we'll send a 6-digit code.</p>
+    <div id="step-email"><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><button class="go" id="send">Send code</button></div>
+    <div id="step-code" hidden><input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"><button class="go" id="verify">Sign in</button></div>
+    <div class="msg" id="sheet-msg"></div>
+    <button class="cancel" id="sheet-cancel">Cancel</button>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SB_URL = "https://wcfxbrjwtfyctjqxgycz.supabase.co";
+const SB_KEY = "sb_publishable_fyK1xcmfHQ2R3gVFA3V2gA_iC0FJy6F";
 const $ = id => document.getElementById(id);
-let index = [], current = null;
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+let sb = null;
+try { if (self.supabase && supabase.createClient) sb = supabase.createClient(SB_URL, SB_KEY); } catch(e){ sb = null; }
+
+let index = [], issue = null, view = 'issue', user = null, afterSignIn = null;
+let saved = new Map();   // item_key -> {issue_date, item}
+let pendingTimer = null;
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
 const short = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', {month:'short', day:'numeric', year:'numeric'});
+const idOf = e => e.id || e.date;
+const keyOf = (issueId, it) => issueId + '|' + it.headline;
+const status = t => { $('status').textContent = t || ''; };
 const get = async path => {
   const r = await fetch(path + '?t=' + Date.now(), {cache: 'no-store'});
   if (!r.ok) throw new Error(r.status);
   return r.json();
 };
 
-function render(issue){
-  current = issue.date;
+/* ---------- rendering ---------- */
+function card(it, i, key, date, from){
+  return `<article class="card">
+    <div class="meta">${i != null ? `<div class="num">${i + 1}</div>` : ''}<div class="tag">${esc(it.tag)}</div>
+      <button class="save ${saved.has(key) ? 'on' : ''}" data-key="${esc(key)}" data-date="${esc(date)}" aria-label="Save">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div>
+    <h2>${esc(it.headline)}</h2>
+    ${from ? `<div class="from">Saved from ${short(date)}</div>` : ''}
+    <div class="label">What's new</div><p>${esc(it.what)}</p>
+    <div class="label">Why it matters</div><p>${esc(it.why)}</p>
+    <div class="talk"><div class="label">Talking point</div><p>${esc(it.talk)}</p></div>
+    ${it.url ? `<a class="src" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.source || 'Source')} <span>· ${esc(it.published || '')} ›</span></a>` : ''}
+  </article>`;
+}
+
+function render(){
+  $('saved-btn').classList.toggle('on', view === 'saved');
+  $('saved-label').textContent = view === 'saved' ? 'Back to issue' : (saved.size ? `Saved (${saved.size})` : 'Saved');
+  if (view === 'saved'){
+    $('date').textContent = 'Your collection';
+    $('intro').textContent = saved.size ? '' : 'Nothing saved yet. Tap the bookmark on any blurb to keep it here.';
+    $('items').innerHTML = [...saved.entries()].map(([k, v]) => card(v.item, null, k, v.issue_date, true)).join('');
+    $('archive').hidden = $('archive-title').hidden = true;
+    return;
+  }
+  if (!issue) return;
   $('date').textContent = fmt(issue.date);
   $('intro').textContent = issue.intro || '';
-  $('items').innerHTML = issue.items.map((it, i) => `
-    <article class="card">
-      <div class="meta"><div class="num">${i + 1}</div><div class="tag">${esc(it.tag)}</div></div>
-      <h2>${esc(it.headline)}</h2>
-      <div class="label">What's new</div><p>${esc(it.what)}</p>
-      <div class="label">Why it matters</div><p>${esc(it.why)}</p>
-      <div class="talk"><div class="label">Talking point</div><p>${esc(it.talk)}</p></div>
-      ${it.url ? `<a class="src" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.source || 'Source')} <span>· ${esc(it.published || '')} ›</span></a>` : ''}
-    </article>`).join('');
-  renderArchive();
-  window.scrollTo(0, 0);
-}
-
-function renderArchive(){
+  $('items').innerHTML = issue.items.map((it, i) => card(it, i, keyOf(issue._id, it), issue.date, false)).join('');
   const show = index.length > 1;
   $('archive').hidden = $('archive-title').hidden = !show;
-  if (!show) return;
-  $('archive').innerHTML = index.map(e =>
-    `<button data-d="${esc(e.date)}" class="${e.date === current ? 'on' : ''}"><span>${esc(e.title || 'Issue')}</span><small>${short(e.date)}</small></button>`).join('');
+  if (show) $('archive').innerHTML = index.map(e =>
+    `<button data-d="${esc(idOf(e))}" class="${idOf(e) === issue._id ? 'on' : ''}"><span>${esc(e.title || 'Issue')}</span><small>${short(e.date)}</small></button>`).join('');
 }
 
-async function open(date){
-  try { const issue = await get(`issues/${date}.json`); localStorage.setItem('last', JSON.stringify(issue)); render(issue); }
-  catch(e){ $('status').textContent = "Couldn't load that issue. Check your connection and tap refresh."; }
+/* ---------- issues ---------- */
+async function open(id){
+  try {
+    const data = await get(`issues/${id}.json`);
+    data._id = id; issue = data; view = 'issue';
+    store.set('last', data); render(); window.scrollTo(0, 0);
+  } catch(e){ status("Couldn't load that issue. Check your connection and tap refresh."); }
 }
 
 async function load(manual){
   $('refresh').classList.add('spin');
-  $('status').textContent = '';
+  if (manual) status('');
   try {
     index = (await get('issues/index.json')).issues || [];
     if (!index.length){ $('items').innerHTML = '<div class="empty">No issues yet.</div>'; return; }
-    await open(index[0].date);
-    if (manual) $('status').textContent = 'Up to date · latest issue ' + short(index[0].date);
+    const top = idOf(index[0]);
+    const pend = store.get('pending');
+    if (pend && top !== pend.top){ store.del('pending'); setFinding(false); await open(top); status('New issue is in.'); }
+    else if (!issue || manual){ await open(top); if (manual && !pend) status('Up to date · latest issue ' + short(index[0].date)); }
+    else if (view === 'issue' && !issue._browsing && issue._id !== top) await open(top);
   } catch(e){
-    $('status').textContent = "Offline or couldn't reach the server. Showing the last issue you opened.";
-    try { const last = JSON.parse(localStorage.getItem('last')); if (last && !current) render(last); } catch(_){}
+    status("Offline or couldn't reach the server. Showing the last issue you opened.");
+    const last = store.get('last'); if (last && !issue){ issue = last; render(); }
   } finally {
     setTimeout(() => $('refresh').classList.remove('spin'), 500);
   }
 }
 
+/* ---------- saved blurbs ---------- */
+async function loadSaved(){
+  saved = new Map();
+  if (sb && user){
+    const { data, error } = await sb.from('pharmacy_saved').select('item_key, issue_date, item').order('created_at', {ascending: false});
+    if (!error && data) data.forEach(r => saved.set(r.item_key, {issue_date: r.issue_date, item: r.item}));
+  }
+  render();
+}
+
+async function toggleSave(key, date){
+  if (!sb) return status('Saving is unavailable right now. Check your connection and reopen the app.');
+  if (!user){ afterSignIn = () => toggleSave(key, date); return showSheet(); }
+  if (saved.has(key)){
+    const prev = saved.get(key); saved.delete(key); render();
+    const { error } = await sb.from('pharmacy_saved').delete().eq('item_key', key);
+    if (error){ saved.set(key, prev); render(); status("Couldn't remove it. Try again."); }
+  } else {
+    const it = issue && issue.items.find(x => keyOf(issue._id, x) === key);
+    if (!it) return;
+    const item = {tag: it.tag, headline: it.headline, what: it.what, why: it.why, talk: it.talk, source: it.source, published: it.published, url: it.url};
+    saved = new Map([[key, {issue_date: date, item}], ...saved]); render();
+    const { error } = await sb.from('pharmacy_saved').insert({item_key: key, issue_date: date, item});
+    if (error){ saved.delete(key); render(); status("Couldn't save it. Try again."); }
+  }
+}
+
+/* ---------- find new articles ---------- */
+function setFinding(on){
+  $('find-btn').classList.toggle('busy', on);
+  $('find-btn').disabled = on;
+  $('find-label').textContent = on ? 'Researching…' : 'Find new articles';
+  clearInterval(pendingTimer);
+  if (on) pendingTimer = setInterval(checkPending, 45000);
+}
+function checkPending(){
+  const pend = store.get('pending');
+  if (!pend) return setFinding(false);
+  if (Date.now() - pend.at > 25 * 60000){
+    store.del('pending'); setFinding(false);
+    return status('That search has not published anything after 25 minutes. It may have found nothing new, or failed; check the Claude app.');
+  }
+  status('Researching new articles. This takes roughly 5 to 10 minutes; the new issue will appear here on its own.');
+  load(false);
+}
+async function findNew(){
+  if (!sb) return status('Unavailable right now. Check your connection and reopen the app.');
+  if (!user){ afterSignIn = findNew; return showSheet(); }
+  if (!confirm('Start a fresh search for new articles? It uses Claude credits and takes about 5 to 10 minutes.')) return;
+  setFinding(true); status('Starting the search…');
+  await sb.rpc('pharmacy_claim_owner');
+  const { data, error } = await sb.functions.invoke('pharmacy-refresh', {method: 'POST', body: {}});
+  if (error || !data || !data.ok){
+    let msg = 'Could not start the search.';
+    try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch(e){}
+    setFinding(false); return status(msg);
+  }
+  store.set('pending', {at: Date.now(), top: index.length ? idOf(index[0]) : ''});
+  checkPending();
+}
+
+/* ---------- sign in (6-digit email code, same account as Root) ---------- */
+let authEmail = '';
+function showSheet(){ $('sheet').hidden = false; $('step-email').hidden = false; $('step-code').hidden = true; $('sheet-msg').textContent = ''; $('email').focus(); }
+function hideSheet(){ $('sheet').hidden = true; }
+async function sendCode(){
+  authEmail = $('email').value.trim();
+  if (!/.+@.+\..+/.test(authEmail)) return $('sheet-msg').textContent = 'Enter your email address.';
+  $('sheet-msg').textContent = 'Sending…';
+  const r = await sb.auth.signInWithOtp({email: authEmail, options: {shouldCreateUser: true}});
+  if (r.error) return $('sheet-msg').textContent = r.error.message;
+  $('step-email').hidden = true; $('step-code').hidden = false; $('sheet-msg').textContent = 'Code sent to ' + authEmail; $('code').focus();
+}
+async function verifyCode(){
+  const token = $('code').value.replace(/\D/g, '');
+  if (token.length < 6) return $('sheet-msg').textContent = 'Enter the full code from the email.';
+  $('sheet-msg').textContent = 'Checking…';
+  const r = await sb.auth.verifyOtp({email: authEmail, token, type: 'email'});
+  if (r.error) return $('sheet-msg').textContent = r.error.message;
+  hideSheet();
+}
+function setUser(u){
+  const was = user && user.id; user = u || null;
+  $('acct').hidden = !user; $('acct-email').textContent = user ? user.email : '';
+  if ((user && user.id) !== was){
+    loadSaved().then(() => { if (user && afterSignIn){ const f = afterSignIn; afterSignIn = null; f(); } });
+    if (user) sb.rpc('pharmacy_claim_owner');
+  }
+}
+
+/* ---------- wiring ---------- */
 $('refresh').addEventListener('click', () => load(true));
-$('archive').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.d); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) load(false); });
-load(false);
+$('archive').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.d).then(() => { if (issue) issue._browsing = true; }); });
+$('items').addEventListener('click', e => { const b = e.target.closest('.save'); if (b) toggleSave(b.dataset.key, b.dataset.date); });
+$('saved-btn').addEventListener('click', () => {
+  if (view !== 'saved' && !user && sb){ afterSignIn = () => { view = 'saved'; render(); }; return showSheet(); }
+  view = view === 'saved' ? 'issue' : 'saved'; status(''); render(); window.scrollTo(0, 0);
+});
+$('find-btn').addEventListener('click', findNew);
+$('send').addEventListener('click', sendCode);
+$('verify').addEventListener('click', verifyCode);
+$('sheet-cancel').addEventListener('click', () => { afterSignIn = null; hideSheet(); });
+$('signout').addEventListener('click', async () => { await sb.auth.signOut(); view = 'issue'; render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden){ if (store.get('pending')) checkPending(); else load(false); } });
+
+if (sb){
+  sb.auth.onAuthStateChange((_e, session) => setTimeout(() => setUser(session && session.user), 0));
+}
+if (store.get('pending')) { setFinding(true); }
+load(false).then(() => { if (store.get('pending')) checkPending(); });
 </script>
 </body>
 </html>
