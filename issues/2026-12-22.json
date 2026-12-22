@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-22",
+  "title": "Issue 1 · Stopping statins, long COVID, Lp(a) for all",
+  "intro": "First issue, so it reaches back a few weeks to catch the biggest recent items. Five things, about five minutes.",
+  "items": [
+    {
+      "tag": "Landmark trial",
+      "headline": "STREAM: stopping statins in older adults is 'noninferior', with a catch",
+      "what": "1,880 adults aged 70+ (mean 77.5) with at least two chronic conditions and no known cardiovascular disease, all on a statin for primary prevention, were randomized to stop or continue. At 2 years, stopping met noninferiority for MI, ischemic stroke or death: about 2 weeks less event-free time, inside the 5.2-week margin. But over full follow-up (up to 4 years) events were higher in the stop group: 12.7% vs 9.2%, with MI 1.6% vs 0.6% and stroke 2.2% vs 0.8%. No difference in pain, falls or quality of life.",
+      "why": "This is the deprescribing trial people have been waiting for, and it does not give a clean green light. Stopping did not make patients feel better, and the gap widened with time. The safety board even advised the stop group to talk to their doctor about restarting. Best fit for deprescribing: limited life expectancy or real intolerance, not simply age.",
+      "talk": "\"STREAM technically hit noninferiority at 2 years, but the investigators estimated one extra event or death for every 40 people who stopped, and there was no quality-of-life payoff. I'd keep a tolerated statin unless the time horizon is short.\"",
+      "source": "NEJM / AHA 2026 (TCTMD coverage)",
+      "published": "Nov 7, 2026",
+      "url": "https://www.tctmd.com/news/elderly-patients-statins-primary-prevention-can-stop-its-not-risk-free-stream"
+    },
+    {
+      "tag": "Canadian guideline",
+      "headline": "Canada's first long COVID guidelines start with prevention",
+      "what": "The CAN-PCC Collaborative (McMaster GRADE Centre and Cochrane Canada, funded by PHAC) began publishing a CMAJ guideline series on post-COVID-19 condition on December 21. The full set is 112 recommendations across 6 topics. The first clinical paper covers primary prevention: avoid the infection in the first place through vaccination, masking when transmission is high, and better indoor ventilation and filtration. About 6% of people with COVID-19 go on to develop the condition.",
+      "why": "It gives you a Canadian, GRADE-based citation for a counselling point at the vaccine counter: staying current on COVID vaccination is long COVID prevention, not only protection from the acute illness. Testing and treatment papers are still to come in the series, so watch for those.",
+      "talk": "\"CMAJ just launched national long COVID guidelines. The first paper is all prevention, and vaccination leads the list, which is a useful line for patients who think the shot is only about avoiding a bad week.\"",
+      "source": "CMAJ",
+      "published": "Dec 21, 2026",
+      "url": "https://www.cmaj.ca/lookup/doi/10.1503/cmaj.251297"
+    },
+    {
+      "tag": "Guideline",
+      "headline": "New ACC/AHA prevention guideline: Lp(a) once for everyone, aspirin harmful after 70",
+      "what": "The 2026 ACC/AHA primary prevention guideline replaces the 2019 version. Highlights: measure lipoprotein(a) at least once in all adults; use the PREVENT equations for 10- and 30-year risk; treat pregnancy complications (preeclampsia, gestational diabetes, preterm delivery) as lasting risk enhancers; reassess risk through perimenopause and menopause; use a coronary calcium scan when the treatment decision is uncertain. Aspirin is for select adults only and is labelled harmful after 70. It also includes the first ACC/AHA prevention guidance for children.",
+      "why": "It is American, so it does not change Canadian practice directly. The CCS 2021 dyslipidemia guideline still uses the Framingham Risk Score. But it signals where things are heading, and the aspirin line is one you will use: plenty of patients over 70 still take daily ASA on their own with no cardiovascular history.",
+      "talk": "\"The new US prevention guideline says check Lp(a) once in every adult and calls primary-prevention aspirin harmful after 70. Worth a look at who is still self-treating with ASA 81.\"",
+      "source": "ACC / JACC",
+      "published": "Dec 10, 2026",
+      "url": "https://acc.org/About-ACC/Press-Releases/2026/12/10/21/18/Updated-ACC-AHA-Guideline-Emphasizes-Primary-Prevention"
+    },
+    {
+      "tag": "Landmark trial",
+      "headline": "Survodutide in type 2 diabetes: 13% weight loss or 10%, depending who you ask",
+      "what": "SYNCHRONIZE-2 (NEJM, December 3 issue) tested survodutide, a once-weekly glucagon/GLP-1 dual agonist, in 755 adults with type 2 diabetes and BMI 27 or higher over 76 weeks. The company's headline figure was 13.1% weight loss vs 3.1% on placebo. The NEJM paper, using a stricter analysis that counts everyone regardless of whether they stayed on drug, reports 9.8% vs 3.9%. A1C also improved, and up to 29.5% reached an A1C under 5.7%. The lead author is Sean Wharton of McMaster.",
+      "why": "Glucagon agonism is a different second mechanism from tirzepatide's GIP, with a particular effect on liver fat, so this class may find its niche in MASLD. Not approved yet. The two weight-loss numbers are a neat lesson in estimands: 'if you take it as directed' versus 'what happens to everyone we assign it to'.",
+      "talk": "\"Survodutide's press release said 13% weight loss in type 2 diabetes, but the NEJM treatment-policy analysis says 9.8%. Same trial, different estimand, and the gap is mostly people who couldn't stay on it.\"",
+      "source": "NEJM",
+      "published": "Dec 3, 2026",
+      "url": "https://doi.org/10.1056/NEJMoa2607219"
+    },
+    {
+      "tag": "Community practice",
+      "headline": "Quebec pharmacists can now prescribe for stable chronic conditions",
+      "what": "Regulations under Quebec's Bill 67 took effect December 9. Under set conditions, Quebec pharmacists can now assess a patient's physical or mental condition, order and interpret tests, and prescribe Schedule I drugs for common conditions (flu, uncomplicated UTI, some STIs) and for stable chronic conditions such as diabetes, hypertension, asthma and heart failure. They can also adjust or stop therapy, renew prescriptions at their discretion without the old limits, and make therapeutic substitutions for shortages, recalls or lack of coverage.",
+      "why": "This goes well past Ontario's model, which is a defined list of minor ailments (expanded by nine more in July 2026) rather than condition-based prescribing. Quebec is now the comparison point for what the next round of Ontario scope talks could ask for.",
+      "talk": "\"As of December 9, Quebec pharmacists can prescribe and adjust therapy for stable diabetes and hypertension, not only minor ailments. Ontario is still working from a fixed ailment list.\"",
+      "source": "Fasken summary of the Quebec regulations",
+      "published": "Dec 2026",
+      "url": "https://www.fasken.com/en/knowledge/2026/12/expansion-of-pharmacists-powers"
+    }
+  ]
+}

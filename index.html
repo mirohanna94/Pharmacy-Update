@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharmacy Update</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pharmacy Update">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#6e6e73; --line:rgba(0,0,0,.08);
+  --accent:#0a7d6c; --accent-soft:rgba(10,125,108,.10); --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#000; --card:#1c1c1e; --text:#f5f5f7; --muted:#98989d; --line:rgba(255,255,255,.10);
+    --accent:#4fd1bd; --accent-soft:rgba(79,209,189,.14); --shadow:none; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 48px)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:2px 0 0;font-weight:700}
+.refresh{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--accent);
+  box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer}
+.refresh svg{width:22px;height:22px}
+.refresh.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.intro{color:var(--muted);margin:10px 0 22px;font-size:16px}
+.status{font-size:13px;color:var(--muted);margin:-12px 0 18px;min-height:18px}
+.card{background:var(--card);border-radius:22px;padding:20px 20px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.meta{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  font-size:14px;font-weight:700;display:grid;place-items:center;flex:none}
+.tag{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px;font-weight:700}
+.label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:14px 0 3px}
+.card p{margin:0}
+.talk{background:var(--accent-soft);border-radius:14px;padding:12px 14px;margin-top:16px}
+.talk .label{margin-top:0;color:var(--accent)}
+.src{display:inline-block;margin-top:14px;font-size:14px;color:var(--accent);text-decoration:none;font-weight:500}
+.src span{color:var(--muted);font-weight:400}
+h3{font-size:22px;letter-spacing:-.01em;margin:34px 4px 10px}
+.archive{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.archive button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;
+  background:none;border:0;border-bottom:1px solid var(--line);padding:14px 20px;font:inherit;color:var(--text);cursor:pointer}
+.archive button:last-child{border-bottom:0}
+.archive button.on{color:var(--accent);font-weight:600}
+.archive small{color:var(--muted);font-size:14px;font-weight:400;flex:none}
+.empty{color:var(--muted);text-align:center;padding:60px 20px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow" id="date">&nbsp;</div>
+      <h1>Pharmacy Update</h1>
+    </div>
+    <button class="refresh" id="refresh" aria-label="Refresh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+    </button>
+  </header>
+  <p class="intro" id="intro"></p>
+  <div class="status" id="status"></div>
+  <main id="items"></main>
+  <h3 id="archive-title" hidden>Past issues</h3>
+  <div class="archive" id="archive" hidden></div>
+  <footer>New issue every Sunday evening. For learning, not a substitute for the source or clinical judgement.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let index = [], current = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+const short = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', {month:'short', day:'numeric', year:'numeric'});
+const get = async path => {
+  const r = await fetch(path + '?t=' + Date.now(), {cache: 'no-store'});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+
+function render(issue){
+  current = issue.date;
+  $('date').textContent = fmt(issue.date);
+  $('intro').textContent = issue.intro || '';
+  $('items').innerHTML = issue.items.map((it, i) => `
+    <article class="card">
+      <div class="meta"><div class="num">${i + 1}</div><div class="tag">${esc(it.tag)}</div></div>
+      <h2>${esc(it.headline)}</h2>
+      <div class="label">What's new</div><p>${esc(it.what)}</p>
+      <div class="label">Why it matters</div><p>${esc(it.why)}</p>
+      <div class="talk"><div class="label">Talking point</div><p>${esc(it.talk)}</p></div>
+      ${it.url ? `<a class="src" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.source || 'Source')} <span>· ${esc(it.published || '')} ›</span></a>` : ''}
+    </article>`).join('');
+  renderArchive();
+  window.scrollTo(0, 0);
+}
+
+function renderArchive(){
+  const show = index.length > 1;
+  $('archive').hidden = $('archive-title').hidden = !show;
+  if (!show) return;
+  $('archive').innerHTML = index.map(e =>
+    `<button data-d="${esc(e.date)}" class="${e.date === current ? 'on' : ''}"><span>${esc(e.title || 'Issue')}</span><small>${short(e.date)}</small></button>`).join('');
+}
+
+async function open(date){
+  try { const issue = await get(`issues/${date}.json`); localStorage.setItem('last', JSON.stringify(issue)); render(issue); }
+  catch(e){ $('status').textContent = "Couldn't load that issue. Check your connection and tap refresh."; }
+}
+
+async function load(manual){
+  $('refresh').classList.add('spin');
+  $('status').textContent = '';
+  try {
+    index = (await get('issues/index.json')).issues || [];
+    if (!index.length){ $('items').innerHTML = '<div class="empty">No issues yet.</div>'; return; }
+    await open(index[0].date);
+    if (manual) $('status').textContent = 'Up to date · latest issue ' + short(index[0].date);
+  } catch(e){
+    $('status').textContent = "Offline or couldn't reach the server. Showing the last issue you opened.";
+    try { const last = JSON.parse(localStorage.getItem('last')); if (last && !current) render(last); } catch(_){}
+  } finally {
+    setTimeout(() => $('refresh').classList.remove('spin'), 500);
+  }
+}
+
+$('refresh').addEventListener('click', () => load(true));
+$('archive').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.d); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(false); });
+load(false);
+</script>
+</body>
+</html>
