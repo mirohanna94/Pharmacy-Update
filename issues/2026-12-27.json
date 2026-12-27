@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-27",
+  "title": "Issue 2 · Opioid nudges, a new BP class, three Health Canada alerts",
+  "intro": "Holiday week: the big journals were quiet, so this issue leans on one good prescribing trial, a US approval worth knowing, and three Health Canada notices you may be asked about at the counter.",
+  "items": [
+    {
+      "tag": "Landmark trial",
+      "headline": "AESOPS-1: making prescribers type a reason cut opioid prescribing, modestly",
+      "what": "A cluster randomized trial in 86 US primary care clinics (493 clinicians, 27,704 patients) added pop-up prompts to the electronic chart whenever an opioid was ordered. For new or recent opioid users, cancelling took one click, while continuing took two clicks plus a written justification visible in the chart. For patients on 50 MME a day or more, the prescriber had to commit to discussing a patient-led taper or explain why not. Over 18 months, weekly prescribing to high-dose patients fell by 57.6 MME per clinician compared with education alone (about 12 fewer hydrocodone 5 mg tablets), and by 10.8 MME (about 2 tablets) for new or recent users. Of 731 high-dose patients, 194 (26.5%) agreed to taper and 149 of those stuck with it.",
+      "why": "It is a US trial inside one EHR system, so nothing changes in Ontario. The result is also smaller than the headline: the share of patients on 50 MME or more did not change, total opioid prescribing was not significantly lower during the intervention, and nobody measured pain or function. ED visits were similar in both groups (44.3% vs 43.0%). The useful idea is the mechanism: a small bit of friction and accountability, with tapers the patient controls, which is close to what a pharmacist's call about a high-dose script already does.",
+      "talk": "\"A JAMA Internal Medicine trial got opioid doses down just by asking prescribers to write a one-line justification in the chart. About a quarter of high-dose patients agreed to a taper they controlled, but the trial never measured pain, so I'd call it promising rather than proven.\"",
+      "source": "JAMA Internal Medicine (Patient Care coverage)",
+      "published": "Dec 21, 2026",
+      "url": "https://www.patientcareonline.com/view/ehr-prompts-reduced-opioid-prescribing-in-primary-care-aesops-1"
+    },
+    {
+      "tag": "Landmark trial",
+      "headline": "FDA approves lorundrostat, a second aldosterone synthase inhibitor for stubborn hypertension",
+      "what": "On December 21 the FDA approved lorundrostat (Lohypto) for adults whose blood pressure is not adequately controlled on other antihypertensives. It blocks the enzyme that makes aldosterone, rather than blocking the receptor the way spironolactone does. In the phase 3 Launch-HTN trial, 50 mg once daily lowered office systolic pressure by 9.1 mm Hg more than placebo at 6 weeks and 11.6 mm Hg more at 12 weeks. The label warns about hyperkalemia and hyponatremia; those two, plus reduced kidney function and hypotension, each occurred in more than 5% of trial patients. Baxdrostat, the first drug in the class, was approved in the US in May.",
+      "why": "This is a US decision and does not change what is on Ontario shelves. It is worth knowing because this class is aimed at the resistant-hypertension patient who today gets spironolactone as the fourth drug. Given the label warnings, expect the monitoring to feel familiar: potassium, sodium and kidney function. The company says it has data down to an eGFR of 30, where baxdrostat's US label stops at 45; that is a company claim, not a head-to-head comparison.",
+      "talk": "\"The US now has two aldosterone synthase inhibitors for resistant hypertension. Lorundrostat took about 9 mm Hg off systolic versus placebo at 6 weeks, with hyperkalemia and hyponatremia as the label warnings, so it will need the same lab follow-up as spironolactone.\"",
+      "source": "FDA approval (TCTMD coverage)",
+      "published": "Dec 21, 2026",
+      "url": "https://www.tctmd.com/news/lorundrostat-gains-fda-approval-hypertension-treatment"
+    },
+    {
+      "tag": "Community practice",
+      "headline": "Health Canada: gabapentin and worsening myasthenia gravis, a possible link but not proven",
+      "what": "Health Canada posted a summary safety review on December 23 looking at whether gabapentin can worsen myasthenia gravis. It assessed five cases: four were judged possibly linked to gabapentin, one could not be assessed, and none was fatal. The conclusion was that the evidence is not enough to establish a link. No new change to Canadian labelling was announced, and Health Canada says it will keep monitoring.",
+      "why": "Gabapentin is a drug you dispense every day, often for neuropathic pain in older patients, some of whom will also have myasthenia. This is a weak signal, not a warning, so it is no reason to stop anyone's therapy. It is a reason to ask a myasthenia patient who is starting gabapentin or going up in dose to report new weakness, drooping eyelids, or trouble swallowing or breathing, and to mention the timing to the neurologist if it happens.",
+      "talk": "\"Health Canada reviewed five cases of myasthenia gravis getting worse on gabapentin. Four were possibly related, which was not enough to change the label, but for a myasthenia patient with new weakness after a dose increase I'd flag it.\"",
+      "source": "Health Canada summary safety review (via Pharmex regulatory digest)",
+      "published": "Dec 23, 2026",
+      "url": "https://pharmex.co/regulatory-safety-update-24-december-2026/"
+    },
+    {
+      "tag": "Community practice",
+      "headline": "Rhinorinse nasal rinse: one lot recalled for Burkholderia contamination, some sold in Ontario",
+      "what": "On December 24 Health Canada announced a recall of one lot of Rhinorinse by Rhinoclear, a 1.5 L nasal irrigation rinse (NPN 80081873, lot LAC000000573, expiry AU27), after Burkholderia cepacia was found. About 1,895 bags went to pharmacies in Alberta, the Calgary Sinus Centre, and directly to consumers in Alberta, BC, Saskatchewan, Manitoba and Ontario. The advisory does not report any illnesses. Customers are told to stop using it and return it to a pharmacy for disposal.",
+      "why": "The Ontario exposure is through direct-to-consumer sales, so it should not be on your shelf, but a patient may bring one in or ask about it. For most healthy people the risk is low. It is higher for people with cystic fibrosis, chronic lung disease or weak immune systems, and for children, pregnant people and seniors, and this organism often resists common antibiotics. A good moment to check which rinse your post-sinus-surgery and chronic sinusitis patients are using.",
+      "talk": "\"Health Canada recalled a lot of Rhinorinse sinus rinse on December 24 for Burkholderia cepacia. If one of your sinus patients, especially anyone immunocompromised or with lung disease, has persistent fever or facial pain, it is worth asking what they irrigate with.\"",
+      "source": "Health Canada public advisory",
+      "published": "Dec 24, 2026",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/rhinorinse-rhinoclear-one-lot-recalled-due-bacterial-contamination"
+    },
+    {
+      "tag": "Community practice",
+      "headline": "Online 'research' tirzepatide and retatrutide vials seized in Edmonton were contaminated",
+      "what": "Health Canada warned on December 23 about 1,618 units of unauthorized injectables seized in Edmonton and linked to an online seller, TGM Pure Peptides. The vials were labelled as tirzepatide, retatrutide, semax and other peptides. Lab testing found bacteria or fungi in samples, including Acinetobacter, Staphylococcus and Pseudomonas species. Some vials said 'For Research Purposes Only', which Health Canada notes does not make them legal or safe to inject. No illnesses are reported in the advisory, and the seller's website is now offline.",
+      "why": "Health Canada's November recap already listed three similar advisories about unauthorized peptides, and the buyers are the same people asking you about GLP-1 cost and supply. None of these vials is an authorized product in Canada, whatever the label says is inside. A practical counter line: a real product has an eight-digit DIN and comes from a licensed pharmacy. Anyone who has injected one of these and has fever or a red, swollen, painful injection site needs to be seen promptly.",
+      "talk": "\"Health Canada just seized over 1,600 vials of online 'research' tirzepatide and retatrutide and found bacteria and fungi in the samples. If a patient mentions a cheaper source for their weight-loss injection, it is worth asking where it comes from.\"",
+      "source": "Health Canada public advisory",
+      "published": "Dec 23, 2026",
+      "url": "https://www.newswire.ca/news-releases/public-advisory-health-canada-warns-about-contaminated-unauthorized-injectable-drugs-seized-from-tgm-pure-peptides-884160159.html"
+    }
+  ]
+}
